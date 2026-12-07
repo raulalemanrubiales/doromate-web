@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <!--
+    /doromate-web/ se sustituye al compilar por la carpeta donde vive la
+    web (opción --base-href de "flutter build web"). Si la web va en la raíz
+    del dominio, queda "/".
+  -->
+  <base href="/doromate-web/">
+
+  <meta charset="UTF-8">
+  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <meta name="description" content="Doromate: pomodoro con proyectos, sesiones y tareas repartidas por importancia.">
+  <meta name="theme-color" content="#C0473D">
+
+  <!-- Al instalarla en iOS / Android como aplicación -->
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Doromate">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="manifest" href="manifest.json">
+  <title>Doromate</title>
+
+  <!-- Pantalla de carga: el tomate sobre el amarillo de la intro, hasta que
+       Flutter pinta su primer fotograma. -->
+  <style>
+    html, body { margin: 0; height: 100%; background: #E3BC5A; }
+    #splash {
+      position: fixed; inset: 0; display: flex; align-items: center; justify-content: center;
+      background: #E3BC5A; transition: opacity .35s ease;
+    }
+    #splash img { width: 150px; height: auto; animation: latido 1.1s ease-in-out infinite; }
+    #splash.fuera { opacity: 0; pointer-events: none; }
+    @keyframes latido { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.08); } }
+  </style>
+</head>
+<body>
+  <div id="splash"><img src="icons/splash.png" alt="Doromate"></div>
+  <script>
+    window.addEventListener('flutter-first-frame', function () {
+      var s = document.getElementById('splash');
+      if (!s) return;
+      s.classList.add('fuera');
+      setTimeout(function () { s.remove(); }, 400);
+    });
+  </script>
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>
